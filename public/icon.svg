@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#17548C"/>
+  <rect x="44" y="44" width="424" height="424" rx="72" fill="none" stroke="#E8F0F8" stroke-opacity="0.22" stroke-width="8"/>
+  <text x="256" y="295" text-anchor="middle" font-family="Cairo, system-ui, sans-serif" font-weight="700" font-size="184" fill="#FFFFFF">JS</text>
+  <text x="256" y="388" text-anchor="middle" font-family="Cairo, system-ui, sans-serif" font-weight="600" font-size="44" letter-spacing="6" fill="#E8F0F8">ERP</text>
+</svg>

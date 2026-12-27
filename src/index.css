@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Exact PDF Section 3 Design Tokens */
+  --color-brand: #17548C;
+  --color-brand-hover: #123F69;
+  --color-brand-tint: #E8F0F8;
+
+  --color-bg-app: #F4F6F8;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #FAFBFC;
+
+  --color-border-main: #DCE2E8;
+  --color-border-strong: #C3CCD4;
+
+  --color-ink: #16202A;
+  --color-ink-muted: #5A6875;
+
+  /* PDF p.82 Exact 4 Status Colors (Dot + Label) */
+  --color-status-avail-text: #1E6B43;
+  --color-status-avail-bg: #E7F3EC;
+  --color-status-avail-border: #C6E3D3;
+
+  --color-status-low-text: #8A5A06;
+  --color-status-low-bg: #FBF1DE;
+  --color-status-low-border: #EFD9AC;
+
+  --color-status-out-text: #A32A2A;
+  --color-status-out-bg: #FBE9E9;
+  --color-status-out-border: #F0C9C9;
+
+  --color-status-dead-text: #4F5B66;
+  --color-status-dead-bg: #EDF0F3;
+  --color-status-dead-border: #D8DEE4;
+
+  --font-sans: 'Cairo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-app);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Western numerals everywhere per specification */
+  input,
+  select,
+  textarea,
+  button,
+  table {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C3CCD4;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9AA6B2;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding for iOS PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Dedicated Print Styles: 80mm Thermal, A4 Invoice, A4 Contract, Barcode Sheet */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-area-receipt {
+    width: 78mm !important;
+    max-width: 78mm !important;
+    margin: 0 auto !important;
+    padding: 2mm !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .print-area-a4 {
+    width: 100% !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 8mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    font-size: 12px !important;
+  }
+  .print-area-labels {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4mm !important;
+    width: 100% !important;
+  }
+  @page {
+    margin: 6mm;
+  }
+}

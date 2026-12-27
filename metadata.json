@@ -1,0 +1,6 @@
+{
+  "name": "Jacob Store ERP",
+  "description": "نظام إدارة موارد المؤسسات ونقطة البيع لمتجر Jacob Store — الفروع، المخزون، المبيعات، المشتريات، الصيانة، المحافظ، الدروج، التقسيط، والتقارير.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
